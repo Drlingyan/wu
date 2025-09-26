@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>传承中华文化 - 感受千年文明之美</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'SimSun', '宋体', serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f9f7f0 0%, #e8e5d5 100%);
+        }
+
+        /* 页头 */
+        header {
+            background: linear-gradient(to right, #8b0000, #b22222, #8b0000);
+            color: white;
+            padding: 1rem 5%;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .logo-icon {
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav li {
+            margin-left: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: #ffd700;
+        }
+
+        /* 主题横幅 */
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600"><rect width="1000" height="600" fill="%238B4513"/><path d="M200,200 Q400,100 600,200 T1000,200 L1000,600 L0,600 L0,200 Q200,300 400,200 Z" fill="%23CD853F"/><circle cx="500" cy="300" r="100" fill="%23FFD700" opacity="0.7"/></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+            color: #ffd700;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: #ffd700;
+            color: #8b0000;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            border: 2px solid #ffd700;
+        }
+
+        .cta-button:hover {
+            background-color: #8b0000;
+            color: #ffd700;
+            transform: scale(1.05);
+        }
+
+        /* 主要内容区域 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #8b0000;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, #8b0000, #ffd700);
+            margin: 0.5rem auto;
+            border-radius: 2px;
+        }
+
+        /* 文化特色区域 */
+        .culture-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-img {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f9f0e0;
+            font-size: 4rem;
+        }
+
+        .feature-content {
+            padding: 1.5rem;
+        }
+
+        .feature-content h3 {
+            font-size: 1.5rem;
+            color: #8b0000;
+            margin-bottom: 1rem;
+        }
+
+        /* 文化遗产列表 */
+        .heritage-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .heritage-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .heritage-item:hover {
+            background: #fff8e1;
+            transform: scale(1.03);
+        }
+
+        .heritage-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #b22222;
+        }
+
+        .heritage-item h3 {
+            color: #8b0000;
+            margin-bottom: 0.5rem;
+        }
+
+        /* 节庆活动 */
+        .festival-section {
+            background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)), 
+                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400" viewBox="0 0 800 400"><rect width="800" height="400" fill="%23FFD700" opacity="0.1"/><circle cx="100" cy="100" r="20" fill="%23B22222" opacity="0.3"/><circle cx="700" cy="300" r="30" fill="%23B22222" opacity="0.3"/><circle cx="400" cy="200" r="25" fill="%23B22222" opacity="0.3"/></svg>');
+            background-size: cover;
+            padding: 4rem 2rem;
+            margin: 4rem 0;
+        }
+
+        .festival-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .festival-slider {
+            display: flex;
+            overflow-x: auto;
+            gap: 2rem;
+            padding: 1rem 0;
+            scrollbar-width: thin;
+        }
+
+        .festival-card {
+            min-width: 300px;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .festival-img {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(45deg, #8b0000, #b22222);
+            color: white;
+            font-size: 3rem;
+        }
+
+        .festival-content {
+            padding: 1.5rem;
+        }
+
+        .festival-content h3 {
+            color: #8b0000;
+            margin-bottom: 1rem;
+        }
+
+        /* 诗词欣赏 */
+        .poetry-section {
+            background: linear-gradient(to bottom right, #e0f7fa, #f8f4e9);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .poetry-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .poetry {
+            font-size: 1.3rem;
+            line-height: 2;
+            margin: 2rem 0;
+            font-family: 'KaiTi', '楷体', serif;
+            color: #5a3e36;
+        }
+
+        .poetry-author {
+            font-style: italic;
+            color: #8b0000;
+            margin-top: 1rem;
+        }
+
+        /* 页脚 */
+        footer {
+            background: linear-gradient(to right, #3e2723, #4e342e, #3e2723);
+            color: white;
+            padding: 3rem 5% 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            color: #ffd700;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: #e0e0e0;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #ffd700;
+        }
+
+        .contact-info p {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-icon {
+            margin-right: 10px;
+            color: #ffd700;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid #6d4c41;
+            color: #bcaaa4;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul {
+                margin-top: 1rem;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            nav li {
+                margin: 0.5rem 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 页头 -->
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <span class="logo-icon">🐉</span>
+                <span>中华传统文化</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#culture">文化特色</a></li>
+                    <li><a href="#heritage">文化遗产</a></li>
+                    <li><a href="#festivals">传统节庆</a></li>
+                    <li><a href="#poetry">诗词欣赏</a></li>
+                    <li><a href="#contact">联系我们</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 主题横幅 -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>传承中华文化</h1>
+            <p>感受千年文明之美，弘扬民族精神之魂</p>
+            <a href="#culture" class="cta-button">探索文化</a>
+        </div>
+    </section>
+
+    <!-- 主要内容 -->
+    <div class="container">
+        <!-- 文化特色 -->
+        <section id="culture">
+            <h2 class="section-title">文化特色</h2>
+            <div class="culture-features">
+                <div class="feature-card">
+                    <div class="feature-img">🎋</div>
+                    <div class="feature-content">
+                        <h3>书法艺术</h3>
+                        <p>中国书法是一门古老的汉字书写艺术，通过笔墨纸砚的配合，展现出文字之美和书写者的心境。楷书端庄、行书流畅、草书奔放，各具特色。</p>
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-img">🎭</div>
+                    <div class="feature-content">
+                        <h3>戏曲文化</h3>
+                        <p>中国戏曲是包含文学、音乐、舞蹈、美术、武术、杂技等多种表演艺术的综合艺术形式。京剧、昆曲、越剧等各具特色，是中华文化的瑰宝。</p>
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-img">🪷</div>
+                    <div class="feature-content">
+                        <h3>国画艺术</h3>
+                        <p>中国画以毛笔、墨、国画颜料在宣纸、绢帛上作画，题材包括人物、山水、花鸟等，注重意境表达和精神追求，体现东方美学特色。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 文化遗产 -->
+        <section id="heritage">
+            <h2 class="section-title">重要文化遗产</h2>
+            <div class="heritage-list">
+                <div class="heritage-item">
+                    <div class="heritage-icon">🏛️</div>
+                    <h3>长城</h3>
+                    <p>万里长城是中国古代的军事防御工程，象征着中华民族的坚韧不拔精神。</p>
+                </div>
+                
+                <div class="heritage-item">
+                    <div class="heritage-icon">🏯</div>
+                    <h3>故宫</h3>
+                    <p>紫禁城是明清两代的皇宫，展现了中国古代宫廷建筑的最高成就。</p>
+                </div>
+                
+                <div class="heritage-item">
+                    <div class="heritage-icon">🏺</div>
+                    <h3>兵马俑</h3>
+                    <p>秦始皇陵兵马俑被誉为“世界第八大奇迹”，展示了秦代高超的工艺水平。</p>
+                </div>
+                
+                <div class="heritage-item">
+                    <div class="heritage-icon">🏔️</div>
+                    <h3>泰山</h3>
+                    <p>五岳之首，自古以来被视为崇高、伟大的象征，承载着深厚的文化内涵。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 传统节庆 -->
+        <section id="festivals" class="festival-section">
+            <div class="festival-container">
+                <h2 class="section-title" style="color: #8b0000;">传统节庆</h2>
+                <div class="festival-slider">
+                    <div class="festival-card">
+                        <div class="festival-img">🏮</div>
+                        <div class="festival-content">
+                            <h3>春节</h3>
+                            <p>农历正月初一，是中华民族最重要的传统节日，象征团圆、和谐和新开始。贴春联、放鞭炮、吃团圆饭、发红包等习俗流传至今。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="festival-card">
+                        <div class="festival-img">🥮</div>
+                        <div class="festival-content">
+                            <h3>中秋节</h3>
+                            <p>农历八月十五，是重要的传统节日之一。赏月、吃月饼、团圆饭等习俗体现了人们对家庭团聚和幸福生活的向往。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="festival-card">
+                        <div class="festival-img">🐲</div>
+                        <div class="festival-content">
+                            <h3>端午节</h3>
+                            <p>农历五月初五，为纪念爱国诗人屈原而设立。赛龙舟、吃粽子、挂艾草等习俗传承至今，体现了中华儿女的爱国情怀。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="festival-card">
+                        <div class="festival-img">🌸</div>
+                        <div class="festival-content">
+                            <h3>清明节</h3>
+                            <p>春分后的第15天，是祭祖扫墓的重要日子，也是踏青游玩的好时节。体现了中华民族慎终追远、敬祖孝亲的传统美德。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 诗词欣赏 -->
+        <section id="poetry" class="poetry-section">
+            <h2 class="section-title">经典诗词欣赏</h2>
+            <div class="poetry-content">
+                <div class="poetry">
+                    床前明月光，疑是地上霜。<br>
+                    举头望明月，低头思故乡。
+                </div>
+                <div class="poetry-author">——李白《静夜思》</div>
+                
+                <div class="poetry">
+                    春眠不觉晓，处处闻啼鸟。<br>
+                    夜来风雨声，花落知多少。
+                </div>
+                <div class="poetry-author">——孟浩然《春晓》</div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 页脚 -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>关于我们</h3>
+                <p>我们致力于传承和弘扬中华优秀传统文化，让更多人了解和体验中华文化的博大精深和独特魅力。</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>快速链接</h3>
+                <ul class="footer-links">
+                    <li><a href="#culture">文化特色</a></li>
+                    <li><a href="#heritage">文化遗产</a></li>
+                    <li><a href="#festivals">传统节庆</a></li>
+                    <li><a href="#poetry">诗词欣赏</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>联系我们</h3>
+                <div class="contact-info">
+                    <p><span class="contact-icon">📞</span> 400-123-4567</p>
+                    <p><span class="contact-icon">✉️</span> info@culturalheritage.com</p>
+                    <p><span class="contact-icon">🏢</span> 北京市故宫博物院旁</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2023 中华传统文化传承中心. 保留所有权利 | <a href="#" style="color: #bcaaa4;">隐私政策</a> | <a href="#" style="color: #bcaaa4;">使用条款</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // 平滑滚动效果
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // 滚动时导航高亮
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('nav ul li a');
+            
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if(pageYOffset >= (sectionTop - sectionHeight / 3)){
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if(link.getAttribute('href').substring(1) === current){
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // 简单的节庆卡片轮播效果
+        let scrollPosition = 0;
+        const slider = document.querySelector('.festival-slider');
+        
+        // 每5秒自动滚动一次
+        setInterval(() => {
+            if (slider) {
+                scrollPosition += 320; // 每次滚动约一个卡片宽度
+                if (scrollPosition > slider.scrollWidth - slider.clientWidth) {
+                    scrollPosition = 0; // 回到开始
+                }
+                slider.scrollTo({ left: scrollPosition, behavior: 'smooth' });
+            }
+        }, 5000);
+    </script>
+</body>
+</html>
